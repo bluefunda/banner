@@ -1,0 +1,14 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    uses: bluefunda/release-foundry/.github/workflows/go-ci.yml@main
+    with:
+      goprivate: ''
+    secrets:
+      GH_PAT: ${{ secrets.GH_PAT }}
